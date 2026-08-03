@@ -257,3 +257,18 @@ The first final verification attempt ran build and typecheck concurrently, which
 
 - Audited the supplied card reference and the current design system before implementation.
 - Chosen direction: motion-driven portfolio grid with optional project covers, consistent control geometry, and reduced-motion support.
+
+## 2026-08-03 - Chrome PWA Installability Fix
+
+- Added Chrome-standard `192x192` and `512x512` brand icon assets under `public/brand`.
+- Updated the manifest with `id`, `scope`, `display_override`, accurate icon sizes, and the existing Gallery Hub brand icon.
+- Verified the page, manifest, all icons, and service worker return HTTP 200 from a production server.
+
+### Verification
+
+| Check | Result |
+|---|---|
+| `npm run lint` | Passed |
+| `npm run typecheck` | Passed |
+| `npm run build` | Passed |
+| Local PWA asset smoke check | Passed; page, manifest, 192px icon, 512px icon, full brand icon, and service worker returned 200 |
