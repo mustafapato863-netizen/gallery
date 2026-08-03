@@ -22,6 +22,7 @@ import {
 import type { LucideIcon } from "lucide-react";
 import type { Project } from "@/types/project";
 import { StatusBadge } from "@/components/project/status-badge";
+import { ProjectCover } from "@/components/project/project-cover";
 import { useGallerySettings } from "@/lib/settings-store";
 
 type ProjectModalProps = {
@@ -88,6 +89,7 @@ export function ProjectModal({
   return (
     <div className="modal-backdrop" onClick={onClose} role="dialog" aria-modal="true" aria-labelledby="modal-project-title">
       <div className={`modal-dialog accent-${project.accent ?? "violet"}`} onClick={(e) => e.stopPropagation()}>
+        <ProjectCover project={project} variant="modal" />
         <div className="modal-topline">
           <div className="modal-topline-left">
             <div className="project-icon" aria-hidden="true">
@@ -221,4 +223,3 @@ export function ProjectModal({
     </div>
   );
 }
-

@@ -114,3 +114,12 @@ These values are documentation placeholders for implementation discussions. They
 - The static `src/content/projects.ts` collection will remain the default seed. A browser-only project store will layer local add/edit/delete changes over that seed without introducing backend infrastructure.
 - The Projects route is the correct management surface; home, bookmarks, categories, and timeline should consume the same store so changes are reflected consistently.
 - A global `src/app/not-found.tsx` can reuse the existing shell and visual tokens while providing safe navigation back to the hub and project collection.
+
+## Comprehensive UI/UX Polish Findings - 2026-08-03
+
+- The UI/UX design search recommends a motion-driven portfolio grid: visual project surfaces first, fast filtering, and restrained motion that supports exploration.
+- The supplied archive screenshot is actually the bookmark affordance at the bottom-right of a card. It currently competes with the adjacent GitHub button because its border, fill, and active treatment do not share the same control geometry.
+- Project cards already have typed identity, status, stack, and links, but no cover field. A cover should be optional and remain a visual enhancement, with the existing accent/icon visual acting as a reliable fallback.
+- Cover images should be rendered with a fixed aspect ratio, a subtle gradient scrim, and `object-fit: cover` so images do not change card height or reduce action discoverability.
+- Motion should be layered: quick control feedback (150-220ms), card hover lift/glow (220-320ms), and low-amplitude entrance animation. All non-essential motion must be disabled or reduced under `prefers-reduced-motion`.
+- Preserve the existing brand palette rather than adopting the search result's neutral green palette; the project documentation and approved screenshots establish violet, cyan, pink, and status colors as the product language.

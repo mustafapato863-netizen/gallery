@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 import { ThemeProvider } from "next-themes";
+import { PwaInstallProvider } from "@/components/pwa-install";
 
 type ProvidersProps = {
   children: ReactNode;
@@ -10,7 +11,7 @@ type ProvidersProps = {
 export function Providers({ children }: ProvidersProps) {
   return (
     <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
-      {children}
+      <PwaInstallProvider>{children}</PwaInstallProvider>
     </ThemeProvider>
   );
 }

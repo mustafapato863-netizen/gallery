@@ -8,8 +8,6 @@ import {
   Mail,
   NotebookTabs,
   Settings,
-  Sparkles,
-  Target,
   UserRound,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
@@ -24,14 +22,12 @@ type SidebarProps = {
   activeCategory: GalleryCategory;
   view: GalleryView;
   activeTarget: NavigationTarget;
-  focusMode: boolean;
   onClose: () => void;
   onNavigate: (target: NavigationTarget) => void;
   onCategory: (category: GalleryCategory) => void;
   onView: (view: GalleryView) => void;
   onSort: (sort: GallerySort) => void;
   onQuickAction: (label: string) => void;
-  onFocusMode: () => void;
 };
 
 const navigationItems: { label: string; icon: LucideIcon; target: NavigationTarget }[] = [
@@ -58,14 +54,12 @@ export function Sidebar({
   activeCategory,
   view,
   activeTarget,
-  focusMode,
   onClose,
   onNavigate,
   onCategory,
   onView,
   onSort,
   onQuickAction,
-  onFocusMode,
 }: SidebarProps) {
   const { settings } = useGallerySettings();
 
@@ -137,17 +131,6 @@ export function Sidebar({
           })}
         </div>
 
-        <section className="focus-card" aria-labelledby="focus-card-title">
-          <div className="focus-card-icon" aria-hidden="true">
-            <Target size={20} />
-          </div>
-          <h2 id="focus-card-title">Focus Mode</h2>
-          <p>{focusMode ? "Insights are tucked away." : "Stay focused and ship more."}</p>
-          <button type="button" className="focus-button" title={focusMode ? "Show Insights" : "Focus Mode"} onClick={onFocusMode}>
-            <Sparkles size={15} aria-hidden="true" />
-            <span>{focusMode ? "Show Insights" : "Start Session"}</span>
-          </button>
-        </section>
       </div>
     </aside>
   );

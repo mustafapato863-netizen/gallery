@@ -16,6 +16,7 @@ import {
 import type { LucideIcon } from "lucide-react";
 import type { Project } from "@/types/project";
 import { StatusBadge } from "@/components/project/status-badge";
+import { ProjectCover } from "@/components/project/project-cover";
 import { useGallerySettings } from "@/lib/settings-store";
 
 type ProjectCardProps = {
@@ -77,6 +78,7 @@ export function ProjectCard({
 
   return (
     <article className={`project-card accent-${project.accent ?? "violet"}`}>
+      <ProjectCover project={project} />
       <div className="project-card-topline">
         <div className="project-icon" aria-hidden="true">
           <ProjectIcon size={22} strokeWidth={2.2} />
@@ -98,9 +100,17 @@ export function ProjectCard({
       </div>
 
       <div
-        className="project-card-content"
+        className={`project-card-content ${onInspect ? "is-inspectable" : ""}`}
         onClick={() => onInspect?.(project)}
-        style={{ cursor: onInspect ? "pointer" : "default" }}
+        onKeyDown={(event) => {
+          if (onInspect && (event.key === "Enter" || event.key === " ")) {
+            event.preventDefault();
+            onInspect(project);
+          }
+        }}
+        role={onInspect ? "button" : undefined}
+        tabIndex={onInspect ? 0 : undefined}
+        aria-label={onInspect ? `Inspect ${project.title} details` : undefined}
       >
         <p className="project-category">{project.category}</p>
         <h3>{project.title}</h3>
@@ -129,6 +139,7 @@ export function ProjectCard({
           type="button"
           className={`icon-button bookmark-button ${bookmarked ? "is-bookmarked" : ""}`}
           aria-label={bookmarked ? `Remove ${project.title} from bookmarks` : `Bookmark ${project.title}`}
+          title={bookmarked ? "Remove from bookmarks" : "Save to bookmarks"}
           aria-pressed={bookmarked}
           onClick={() => onToggleBookmark(project.id)}
         >

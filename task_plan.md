@@ -55,6 +55,29 @@ The documentation must preserve the agreed product direction:
 | No existing files found in the new project folder | 1 | Treat the folder as a clean documentation baseline and create the structure from the approved conversation context. |
 | PowerShell inline conditional was parsed as a command during final count reporting | 1 | Treat the file count as independently verified and use a simpler command for the final check. |
 
+## Comprehensive UI/UX Polish Addendum - 2026-08-03
+
+| Phase | Status | Deliverable |
+|---|---|---|
+| 20. Audit visual system and project surfaces | complete | Identify inconsistent archive/bookmark controls, interaction states, and cover-image data gaps |
+| 21. Implement cover-aware project cards | complete | Add optional project covers with safe fallback visuals and accessible image treatment |
+| 22. Add motion and interaction polish | complete | Add purposeful entrance, hover, focus, modal, and reduced-motion behavior |
+| 23. Verify and document | complete | Run quality checks and append findings/progress |
+
+### Scope
+
+- Keep the existing Gallery Hub visual language: violet neon accents, glass surfaces, light/dark themes, and Lucide iconography.
+- Improve the archive/bookmark affordance as a coherent icon button with a stable active state and consistent 44px hit target.
+- Add optional cover support to the typed project model and local project editor so newly added projects can display a cover URL when provided.
+- Use motion as hierarchy and feedback, not decoration; respect `prefers-reduced-motion` and avoid layout-shifting hover effects.
+- Preserve all existing documentation and browser-local architecture.
+
+### Errors Encountered
+
+| Error | Attempt | Resolution |
+|---|---:|---|
+| Requested `src/components/projects-page.tsx` path did not exist | 1 | Use the discovered `project-list-page.tsx` and `project-editor-dialog.tsx` files instead. |
+
 ## Implementation Setup Addendum — 2026-08-03
 
 | Phase | Status | Deliverable |
@@ -182,3 +205,20 @@ The documentation must preserve the agreed product direction:
 | `npm run typecheck` | Passed |
 | `npm run build` | Passed; static routes and `/_not-found` generated |
 | Production route smoke check | Passed; `/`, `/projects`, and `/settings` returned HTTP 200; unknown route returned HTTP 404 with the not-found marker |
+
+## Comprehensive UI/UX Polish Completion - 2026-08-03
+
+- Added the shared `ProjectCover` component with image URL support, safe CSS URL escaping, accessible cover labeling, and accent-based fallback artwork.
+- Added the optional Cover image URL field to the project add/edit dialog; saved projects now display the cover in cards and project details.
+- Rebuilt the bookmark control as a bordered, 40px control with hover, focus, active, and saved states that align with the card actions.
+- Added keyboard inspection for project card content, focus-within card emphasis, staggered card entrance, cover shine, live-status pulse, hero float, and route entrance motion.
+- Verified reduced-motion behavior through the existing global `prefers-reduced-motion` override.
+
+### Verification
+
+| Check | Result |
+|---|---|
+| `npm run lint` | Passed |
+| `npm run typecheck` | Passed |
+| `npm run build` | Passed; all routes and `/_not-found` generated |
+| `git diff --check` | Passed |

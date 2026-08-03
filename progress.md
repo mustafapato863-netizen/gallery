@@ -214,3 +214,46 @@ The first final verification attempt ran build and typecheck concurrently, which
 - In Vercel, import the repository with the project root as the Root Directory and keep the Framework Preset as Next.js.
 - No Vercel environment variables are needed for the current browser-local application.
 - `npm ci` reports the existing 3 high transitive npm audit findings; no forced remediation was applied because the suggested forced fix would downgrade Next.js incompatibly.
+
+## 2026-08-03 - Desktop Install Option
+
+### Completed
+
+- Added an App Router web manifest at `src/app/manifest.ts` with the Gallery Hub brand icon, standalone display mode, and desktop theme colors.
+- Added a lightweight `public/sw.js` service worker and provider-side registration for install eligibility without caching user-local project/settings state.
+- Added an install button to the desktop header and an expanded install panel in Settings.
+- Added a browser fallback message that explains how to use the browser's Install or Add to desktop menu when the native prompt is unavailable.
+
+### Verification
+
+| Check | Result |
+|---|---|
+| `npm run lint` | Passed |
+| `npm run typecheck` | Passed |
+| `npm run build` | Passed; `/manifest.webmanifest` generated |
+| `vercel.json` validation | Passed |
+| Code quality audit | Passed; 0 findings |
+
+## 2026-08-03 - Focus Mode Placement Polish
+
+- Removed the Focus Mode card from the sidebar to reduce visual competition and keep the feature available from the header control only.
+- Removed the sidebar props and icon imports that were specific to the deleted card.
+- Re-ran lint, typecheck, and production build successfully.
+
+## 2026-08-03 - Header Glass and Identity Polish
+
+- Increased the light and dark header surfaces from translucent to readable glass, strengthened the bottom edge, and raised the backdrop blur to 30px with controlled saturation.
+- Added a dedicated gradient treatment for the profile display name in the welcome heading so the configured name remains visible and visually distinct.
+
+### Verification
+
+| Check | Result |
+|---|---|
+| `npm run lint` | Passed |
+| `npm run typecheck` | Passed |
+| `npm run build` | Passed |
+
+## 2026-08-03 - Comprehensive UI/UX Polish Started
+
+- Audited the supplied card reference and the current design system before implementation.
+- Chosen direction: motion-driven portfolio grid with optional project covers, consistent control geometry, and reduced-motion support.

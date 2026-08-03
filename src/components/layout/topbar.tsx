@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Home, LayoutGrid, Mail, Menu, Moon, PanelLeft, PanelLeftClose, Settings, Sun, Target, UserRound } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { PwaInstallButton } from "@/components/pwa-install";
 import { useGallerySettings } from "@/lib/settings-store";
 
 export type NavigationTarget =
@@ -84,6 +85,7 @@ export function Topbar({
       </nav>
 
       <div className="topbar-actions">
+        <PwaInstallButton compact />
         {onFocusToggle ? (
           <button
             type="button"

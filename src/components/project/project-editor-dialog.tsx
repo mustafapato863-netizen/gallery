@@ -34,6 +34,7 @@ type FormValues = {
   url: string;
   githubUrl: string;
   docsUrl: string;
+  imageUrl: string;
   accent: ProjectAccent;
   icon: ProjectIcon;
   featured: boolean;
@@ -69,6 +70,7 @@ function toFormValues(project: Project | null): FormValues {
     url: project?.url ?? "",
     githubUrl: project?.githubUrl ?? "",
     docsUrl: project?.docsUrl ?? "",
+    imageUrl: project?.imageUrl ?? "",
     accent: project?.accent ?? "violet",
     icon: project?.icon ?? "flask",
     featured: project?.featured ?? false,
@@ -123,12 +125,14 @@ export function ProjectEditorDialog({ project, existingIds, onClose, onSave }: P
     const url = normalizeUrl(form.url);
     const githubUrl = normalizeUrl(form.githubUrl);
     const docsUrl = normalizeUrl(form.docsUrl);
+    const imageUrl = normalizeUrl(form.imageUrl);
 
     if (!title) nextErrors.title = "Add a project name.";
     if (!description) nextErrors.description = "Add a short description so the card has context.";
     if (url === null) nextErrors.url = "Use a valid http:// or https:// URL.";
     if (githubUrl === null) nextErrors.githubUrl = "Use a valid repository URL.";
     if (docsUrl === null) nextErrors.docsUrl = "Use a valid documentation URL.";
+    if (imageUrl === null) nextErrors.imageUrl = "Use a valid image URL.";
 
     if (Object.keys(nextErrors).length > 0) {
       setErrors(nextErrors);
@@ -145,6 +149,7 @@ export function ProjectEditorDialog({ project, existingIds, onClose, onSave }: P
       url: url || undefined,
       githubUrl: githubUrl || undefined,
       docsUrl: docsUrl || undefined,
+      imageUrl: imageUrl || undefined,
       accent: form.accent,
       icon: form.icon,
       featured: form.featured,
@@ -226,6 +231,13 @@ export function ProjectEditorDialog({ project, existingIds, onClose, onSave }: P
           <div className="editor-field full-width">
             <label htmlFor="project-stack"><Layers size={13} aria-hidden="true" /> Technology stack <span>(comma separated)</span></label>
             <input id="project-stack" value={form.stack} onChange={(event) => updateField("stack", event.target.value)} placeholder="Next.js, TypeScript, PostgreSQL" />
+          </div>
+
+          <div className="editor-field full-width">
+            <label htmlFor="project-image-url"><Palette size={13} aria-hidden="true" /> Cover image URL</label>
+            <input id="project-image-url" inputMode="url" value={form.imageUrl} onChange={(event) => updateField("imageUrl", event.target.value)} aria-invalid={Boolean(errors.imageUrl)} placeholder="https://images.example.com/project-cover.jpg" />
+            <span className="field-hint">Optional. Add a wide image to make the project card feel more visual.</span>
+            {errors.imageUrl ? <span className="field-error">{errors.imageUrl}</span> : null}
           </div>
 
           <div className="editor-field">

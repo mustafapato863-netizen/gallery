@@ -17,6 +17,7 @@ import {
   Trash2,
 } from "lucide-react";
 import { SiteShell } from "@/components/site-shell";
+import { PwaInstallPanel } from "@/components/pwa-install";
 import { DeleteProjectDialog } from "@/components/project/delete-project-dialog";
 import { ProjectEditorDialog } from "@/components/project/project-editor-dialog";
 import { useBookmarks } from "@/lib/bookmarks-store";
@@ -128,6 +129,8 @@ export function SettingsPage() {
             {saved ? "Saved locally" : "Browser-only settings"}
           </div>
         </header>
+
+        <PwaInstallPanel />
 
         {/* Project Management Section */}
         <section className="settings-panel" id="project-crud-settings" aria-labelledby="project-crud-title">

@@ -107,7 +107,7 @@ export function GalleryDashboard() {
                 <div className="hero-copy">
                   <p className="eyebrow"><Sparkles size={14} aria-hidden="true" /> Personal workspace</p>
                   <h1 id="welcome-title">
-                    Welcome back, <span>{settings.profile.displayName}</span><span className="wave-emoji" aria-hidden="true">👋</span>
+                    Welcome back, <span className="welcome-name">{settings.profile.displayName}</span><span className="wave-emoji" aria-hidden="true">👋</span>
                   </h1>
                   <p>{profile.intro}</p>
                 </div>

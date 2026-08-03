@@ -141,14 +141,12 @@ export function SiteShell({ children, onQuickAction }: SiteShellProps) {
           activeCategory="all"
           view={activeTarget === "bookmarks" ? "bookmarks" : "all"}
           activeTarget={activeTarget}
-          focusMode={focusMode}
           onClose={() => setMobileNavOpen(false)}
           onNavigate={navigate}
           onCategory={handleCategory}
           onView={handleView}
           onSort={handleSort}
           onQuickAction={handleQuickAction}
-          onFocusMode={() => setFocusMode((current) => !current)}
         />
         <main className="app-main">{children}</main>
       </div>
